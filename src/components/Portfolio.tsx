@@ -58,14 +58,16 @@ export default function Portfolio() {
                 <div className="absolute inset-x-0 bottom-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform">
                   <h3 className="text-white font-semibold text-lg mb-1">{item.title}</h3>
                   <p className="text-white/60 text-xs mb-3 line-clamp-2">{item.desc}</p>
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-pink-400 hover:text-pink-300 opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    Explore More <ArrowUpRight size={14} />
-                  </a>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-pink-400 hover:text-pink-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      View Live Project <ArrowUpRight size={14} />
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}

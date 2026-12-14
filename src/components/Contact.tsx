@@ -21,7 +21,7 @@ export default function Contact() {
       setStatus("success");
       form.reset();
       setTimeout(() => setStatus("idle"), 4000);
-    } catch (err) {
+    } catch {
       setStatus("error");
       setTimeout(() => setStatus("idle"), 4000);
     }
@@ -130,8 +130,8 @@ export default function Contact() {
             <h3 className="font-[Sora] text-2xl font-bold text-white mb-1">My Skills</h3>
             <p className="text-white/50 text-sm mb-10">Let me help you build something great</p>
             <div className="grid grid-cols-2 gap-y-10">
-              {skills.map((s) => (
-                <SkillRing key={s.name} name={s.name} value={s.value} />
+              {skills.map((s, index) => (
+                <SkillRing key={s.name} name={s.name} value={s.value} delay={index * 0.12} />
               ))}
             </div>
           </motion.div>
