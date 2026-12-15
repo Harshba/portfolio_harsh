@@ -17,12 +17,11 @@ export const personal = {
   ],
 };
 
-export const navLinks = [
+export const navLinks: Array<{ label: string; href: string; external?: boolean }> = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Portfolio", href: "#portfolio" },
-  { label: "TechNotes", href: "https://technotes.sharmatoursandtravel.com/", external: true },
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];
