@@ -42,7 +42,7 @@ export default function Contact() {
           <h2 className="font-[Sora] text-3xl sm:text-4xl font-bold text-white mt-3">Contact Me</h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-14">
+        <div className="grid lg:grid-cols-2 gap-20 lg:gap-14">
           <motion.form
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}

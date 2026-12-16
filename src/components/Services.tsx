@@ -6,7 +6,7 @@ const iconMap = { layers: Layers, code: Code, monitor: Monitor, sparkles: Sparkl
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-28 bg-[#0a0a12] overflow-hidden">
+    <section id="services" className="relative pt-12 pb-28 sm:py-28 bg-[#0a0a12] overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -54,7 +54,7 @@ export default function Services() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-pink-600/20 via-fuchsia-600/10 to-violet-700/20 p-10 sm:p-14 flex flex-col sm:flex-row items-center justify-between gap-8"
+          className="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-pink-600/20 via-fuchsia-600/10 to-violet-700/20 p-10 sm:p-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8"
         >
           <div>
             <span className="text-pink-300 text-sm font-medium uppercase tracking-widest">Get In Touch</span>

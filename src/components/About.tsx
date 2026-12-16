@@ -10,7 +10,7 @@ export default function About() {
   const [tab, setTab] = useState<TabKey>(tabKeys[0]);
 
   return (
-    <section id="about" className="relative py-28 bg-[#0a0a12]">
+    <section id="about" className="relative pt-28 pb-12 sm:py-28 bg-[#0a0a12]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
@@ -47,12 +47,12 @@ export default function About() {
             React.js, Node.js, Express.js, Python, Java, SQL and MongoDB.
           </p>
 
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="flex flex-nowrap gap-2 mb-6">
             {tabKeys.map((key) => (
               <button
                 key={key}
                 onClick={() => setTab(key)}
-                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                className={`px-3 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                   tab === key
                     ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg shadow-pink-500/25"
                     : "bg-white/5 text-white/60 border border-white/10 hover:bg-white/10"
