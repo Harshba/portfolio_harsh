@@ -27,6 +27,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
+          className="order-last lg:order-first"
         >
           <span className="inline-block text-pink-400 font-medium tracking-widest text-sm uppercase mb-4">
             {personal.tagline}
@@ -54,12 +55,12 @@ export default function Hero() {
             {personal.bio}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 mb-10">
+          <div className="flex items-center gap-2 sm:gap-4 mb-6 sm:mb-10">
             <a
               href={personal.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pink-500/25 hover:shadow-pink-500/50 hover:scale-105 transition-all"
+              className="group inline-flex flex-1 sm:flex-none items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-2 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-pink-500/25 hover:shadow-pink-500/50 hover:scale-105 transition-all"
             >
               Hire Me Now <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
@@ -67,7 +68,7 @@ export default function Hero() {
               href={personal.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/30 transition-all"
+              className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-2 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 hover:border-white/30 transition-all"
             >
               Download CV <Download size={16} />
             </a>
@@ -96,7 +97,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative mx-auto"
+          className="relative mx-auto order-first lg:order-last"
         >
           <div className="relative w-72 h-72 sm:w-96 sm:h-96">
             <motion.div
