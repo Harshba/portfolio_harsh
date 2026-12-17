@@ -1,12 +1,18 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { navLinks, personal } from "../lib/data";
 
 export default function Navbar() {
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
+
+  const closeMenu = () => {
+    if (mobileMenuRef.current) mobileMenuRef.current.open = false;
+    setOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -69,53 +75,47 @@ export default function Navbar() {
             href={personal.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 hover:scale-105 transition-all"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 hover:scale-105 transition-all"
           >
             Let's chat <MessageCircle size={16} />
           </a>
-          <button
-            onClick={() => setOpen(!open)}
-            className="lg:hidden text-white p-2 rounded-lg border border-white/10 bg-white/5"
-            aria-label="Toggle menu"
+          <details
+            ref={mobileMenuRef}
+            className="lg:hidden"
+            onToggle={(event) => setOpen(event.currentTarget.open)}
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            <summary
+              className="mobile-menu-toggle flex items-center text-white p-3 rounded-lg border border-white/10 bg-white/5 touch-manipulation"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </summary>
+            <motion.div
+              id="mobile-navigation"
+              initial={{ height: 0, opacity: 0 }}
+              animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+              className="absolute top-full left-0 right-0 overflow-hidden bg-[#0a0a12]/95 backdrop-blur-xl border-t border-white/10"
+            >
+              <div className="flex flex-col px-6 py-6 gap-5">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noreferrer" : undefined}
+                    onClick={closeMenu}
+                    className="text-white/80 hover:text-white text-base font-medium"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          </details>
         </div>
       </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden overflow-hidden bg-[#0a0a12]/95 backdrop-blur-xl border-t border-white/10"
-          >
-            <div className="flex flex-col px-6 py-6 gap-5">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.external ? "_blank" : undefined}
-                  rel={link.external ? "noreferrer" : undefined}
-                  onClick={() => setOpen(false)}
-                  className="text-white/80 hover:text-white text-base font-medium"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href={personal.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white"
-              >
-                Let's chat <MessageCircle size={16} />
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

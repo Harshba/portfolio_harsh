@@ -34,3 +34,11 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+.mobile-menu-toggle {
+  list-style: none;
+}
+
+.mobile-menu-toggle::-webkit-details-marker {
+  display: none;
+}
