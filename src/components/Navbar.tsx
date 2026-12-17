@@ -14,6 +14,23 @@ export default function Navbar() {
     setOpen(false);
   };
 
+  const navigateToSection = (href: string) => {
+    mobileMenuRef.current?.querySelector("summary")?.focus({ preventScroll: true });
+    closeMenu();
+    const section = document.getElementById(href.slice(1));
+    if (!section) {
+      window.location.hash = href;
+      return;
+    }
+
+    if (window.location.hash !== href) {
+      window.history.pushState(null, "", href);
+    }
+    window.requestAnimationFrame(() => {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
@@ -105,8 +122,11 @@ export default function Navbar() {
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noreferrer" : undefined}
-                    onClick={closeMenu}
-                    className="text-white/80 hover:text-white text-base font-medium"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateToSection(link.href);
+                    }}
+                    className="block py-1 text-white/80 hover:text-white text-base font-medium touch-manipulation"
                   >
                     {link.label}
                   </a>
